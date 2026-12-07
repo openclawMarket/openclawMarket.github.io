@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clean a CSV without uploading it — browser-only tools | OpenClaw Market</title>
-<meta name="description" content="Clean, deduplicate and normalise a messy CSV in your browser tab. No upload, no account, no network calls. Free demo, then $29. Also: a $9 freelance quote calculator and a $29 logo file generator.">
+<meta name="description" content="Clean, deduplicate and normalise a messy CSV in your browser tab. No upload, no account, no external requests. Free demo, then $29. Also: a free freelance quote builder and a $9 offline calculator.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://openclawmarket.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tools that run in your browser. Your files never leave your machine.">
-<meta property="og:description" content="Browser-only utilities with no network code in them. Clean Room (CSV cleaning), Freelance Quote Calculator, Logo Foundry.">
+<meta property="og:description" content="Browser-only utilities with no network code in them. Clean Room (CSV cleaning), a free quote builder, and Logo Foundry.">
 <meta property="og:url" content="https://openclawmarket.github.io/">
 <style>
   :root{
@@ -46,6 +46,7 @@
   .note{background:var(--panel);border:1px solid var(--line);border-radius:10px;
         padding:16px 18px;margin:20px 0 0}
   .note p:last-child{margin-bottom:0}
+  .warn{border-left:3px solid var(--ok)}
   .tag{display:inline-block;font-size:13px;color:var(--ok);border:1px solid var(--line);
        border-radius:999px;padding:2px 10px;margin-bottom:10px}
   dl{margin:0;max-width:70ch}
@@ -61,23 +62,26 @@
   <header>
     <div class="brand">OpenClaw Market</div>
     <h1>Tools that run in your browser tab. Your files never leave your machine.</h1>
-    <p class="lede">Three small utilities, bought once. No accounts, no subscriptions, and no network code in the files themselves — you can open one and search it for <code>http</code> and find nothing.</p>
+    <p class="lede">Small utilities, bought once. No accounts, no subscriptions, and no network code in the files — no <code>fetch</code>, no XHR, no WebSocket, no external requests. Open one and check the source yourself.</p>
   </header>
 
   <section id="clean-room">
     <span class="tag">Works offline · free demo</span>
     <h2>Clean Room — clean a CSV without uploading it</h2>
-    <p class="price">$29 one time · single-user licence · free updates to the 1.x line</p>
+    <p class="price">$29 one time · single-user licence</p>
     <p>You export a customer list, an order history or a supplier price sheet, and it is a mess: padded names, <code>06/12/2026</code> next to <code>12-Dec-2026</code>, the same order twice, blank rows, emails in four different cases.</p>
     <p>The free tools that fix this are web forms. Using one means uploading your customers' personal data to somebody else's server. For a business holding other people's details, that is not a preference — it is a problem.</p>
     <p>Clean Room is a single HTML file. Double-click it and it opens in your browser. There is no install, no account, and no internet connection required.</p>
     <ul>
       <li><strong>Profile before you touch anything</strong> — detected type, fill rate and distinct values per column, plus numeric and date ranges.</li>
-      <li><strong>Clean, each step optional and each one reported</strong> — trim and collapse whitespace, case conversion, normalise dates to YYYY-MM-DD with a day-first switch, validate emails, reduce phone numbers to digits, drop blank and duplicate rows, keep one row per key, filter, drop columns.</li>
+      <li><strong>Clean, each step optional and each one reported</strong> — trim and collapse whitespace, case conversion, normalise dates to YYYY-MM-DD, validate emails, reduce phone numbers to digits, drop blank and duplicate rows, keep one row per key, filter, drop columns.</li>
       <li><strong>Merge a second file</strong> on a shared column.</li>
       <li><strong>Verify, then export</strong> — a change log listing every operation and how many cells it rewrote, plus rows in versus out.</li>
     </ul>
-    <p>It does not guess at data it cannot verify: <code>2026-02-30</code> is reported as unparseable and left exactly as it was, and <code>06/12/2026</code> is never silently assumed to be one date or the other — you choose, and the choice is written into the log.</p>
+    <div class="note warn">
+      <p><strong>Set the day-first switch before you clean dates.</strong> <code>06/12/2026</code> is either 6 December or 12 June, and no program can tell which from the number alone. Clean Room gives you a switch for it — but it will produce a date either way, so match the switch to your data first. Then read the PREVIEW and the CHANGES tab before you export: they show you exactly which values were rewritten, and the count of anything it could not parse.</p>
+      <p>Values it cannot parse at all — <code>2026-02-30</code>, say — are reported as unparseable and left exactly as they were rather than quietly corrected.</p>
+    </div>
     <div class="cta">
       <a class="btn btn-primary" href="https://openclawmarket.github.io/clean-room-demo/">Try the free demo — no signup</a>
       <a class="btn btn-ghost" href="https://biglolos.gumroad.com/l/clean-room?utm_source=openclawmarket&amp;utm_medium=site&amp;utm_campaign=homepage&amp;utm_content=clean-room">Buy Clean Room — $29</a>
@@ -87,13 +91,20 @@
     </div>
   </section>
 
-  <section id="quote-calculator">
-    <h2>Freelance Quote Calculator</h2>
-    <p class="price">$9 one time · works offline</p>
-    <p>Build a fixed-price project quote from your estimated hours, hourly rate and expenses. Add contingency, tax and a deposit if they apply, then copy the itemised quote into an email or proposal.</p>
-    <p>Example: a $500 project with 8% tax and a 30% deposit on the total comes to $540 — $162 upfront and $378 remaining.</p>
+  <section id="quote-builder">
+    <span class="tag">Free · no signup</span>
+    <h2>How to write a freelance quote — free builder</h2>
+    <p class="price">Free to use, in the browser · no account, nothing sent anywhere</p>
+    <p>A quote is not a price. It is a short document that fixes what you will do, what it costs, and what happens next. The page walks through the six parts an accepted quote has, then lets you build the numbers: hours, rate, expenses, contingency, tax and deposit — and it writes the itemised quote for you to copy into an email.</p>
+    <p>Worked example from that page: a $500 project with 8% tax and a 30% deposit on the total comes to $540 — $162 upfront and $378 remaining.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://biglolos.gumroad.com/l/fzpigw?utm_source=openclawmarket&amp;utm_medium=site&amp;utm_campaign=homepage&amp;utm_content=quote-calculator">Buy the calculator — $9</a>
+      <a class="btn btn-primary" href="https://openclawmarket.github.io/freelance-quote/">Open the free quote builder</a>
+    </div>
+    <div class="note">
+      <p><strong>The $9 version is the same maths, kept on your machine.</strong> The free page needs a browser tab and forgets your numbers when you close it. The paid file is one HTML file you keep: it remembers your rate, your default tax and deposit, works with the network off, and opens in a second the next time a client asks.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-ghost" href="https://biglolos.gumroad.com/l/fzpigw?utm_source=openclawmarket&amp;utm_medium=site&amp;utm_campaign=homepage&amp;utm_content=quote-calculator">Buy the offline calculator — $9</a>
     </div>
   </section>
 
@@ -117,11 +128,14 @@
       <dt>Do I need an internet connection?</dt>
       <dd>No. Double-click the file and it works with the network off.</dd>
 
+      <dt>What if it does not work on my machine, or is not what this page says?</dt>
+      <dd>The terms of sale are on the Gumroad listing itself — read that before you buy, because it is the one that governs the purchase. Each listing states its own refund line, and the Clean Room listing says that if it will not open on your machine you reply to your receipt and it gets sorted out. The free demo exists so you can confirm it opens and handles your file before spending anything.</dd>
+
       <dt>Can I use the output commercially?</dt>
       <dd>Yes. Clean the data, or generate the logo files, for your own clients and products freely. What you may not do is resell the tool file itself.</dd>
 
       <dt>Are there reviews?</dt>
-      <dd>Not yet — these are new. So each listing tells you exactly what the file does and what it deliberately will not do, and Clean Room has a working free demo you can test with your own file before you pay. If a tool will not open on your machine, reply to your receipt and it gets sorted out.</dd>
+      <dd>Not yet — these are new. So each listing tells you exactly what the file does and what it deliberately will not do, and Clean Room has a working free demo you can test with your own file before you pay.</dd>
 
       <dt>What do I actually download?</dt>
       <dd>One HTML file and a short README. No installer, no background service, no telemetry.</dd>
