@@ -9,7 +9,7 @@ Small browser utilities, bought once, that never upload your files.
 | Tool | Price | Where |
 |---|---:|---|
 | Clean Room — CSV cleaner that never uploads your data | $29 | https://biglolos.gumroad.com/l/clean-room |
-| Freelance Quote Calculator | $9 | https://biglolos.gumroad.com/l/fzpigw |
+| Freelance Quote Calculator | $9 | https://biglolos.gumroad.com/l/freelance-quote-calculator |
 | Logo Foundry — brand file set from one name | $29 | https://biglolos.gumroad.com/l/logo-foundry |
 
 Free demo of Clean Room (same engine, first 25 rows):
