@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean a CSV without uploading it — browser-only tools | OpenClaw Market</title>
+<meta name="description" content="Clean, deduplicate and normalise a messy CSV in your browser tab. No upload, no account, no network calls. Free demo, then $29. Also: a $9 freelance quote calculator and a $29 logo file generator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://openclawmarket.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tools that run in your browser. Your files never leave your machine.">
+<meta property="og:description" content="Browser-only utilities with no network code in them. Clean Room (CSV cleaning), Freelance Quote Calculator, Logo Foundry.">
+<meta property="og:url" content="https://openclawmarket.github.io/">
+<style>
+  :root{
+    --ink:#12161c; --muted:#5b6672; --line:#e2e6ea; --bg:#ffffff; --panel:#f7f8f9;
+    --accent:#0b5cff; --accent-ink:#ffffff; --ok:#0a7a4a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#e9edf2; --muted:#9aa6b3; --line:#29303a; --bg:#0e1116; --panel:#151a21;
+           --accent:#5b8cff; --accent-ink:#08101f; --ok:#4ecb8f; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header{padding:34px 0 8px;border-bottom:1px solid var(--line)}
+  .brand{font-weight:650;letter-spacing:.02em;font-size:15px;color:var(--muted);text-transform:uppercase}
+  h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:18px 0 12px;letter-spacing:-.01em}
+  .lede{font-size:18px;color:var(--muted);margin:0 0 30px;max-width:62ch}
+  section{padding:32px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:20px;margin:0 0 6px;letter-spacing:-.005em}
+  .price{font-size:15px;color:var(--muted);margin:0 0 14px}
+  p{margin:0 0 14px;max-width:66ch}
+  ul{margin:0 0 16px;padding-left:20px;max-width:66ch}
+  li{margin:0 0 6px}
+  a{color:var(--accent)}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  .btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;
+       font-weight:600;font-size:15px;border:1px solid var(--line)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  code{background:var(--panel);border:1px solid var(--line);border-radius:4px;
+       padding:1px 5px;font-size:14px}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+        padding:16px 18px;margin:20px 0 0}
+  .note p:last-child{margin-bottom:0}
+  .tag{display:inline-block;font-size:13px;color:var(--ok);border:1px solid var(--line);
+       border-radius:999px;padding:2px 10px;margin-bottom:10px}
+  dl{margin:0;max-width:70ch}
+  dt{font-weight:650;margin:16px 0 4px}
+  dd{margin:0;color:var(--muted)}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:14px}
+  footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">OpenClaw Market</div>
+    <h1>Tools that run in your browser tab. Your files never leave your machine.</h1>
+    <p class="lede">Three small utilities, bought once. No accounts, no subscriptions, and no network code in the files themselves — you can open one and search it for <code>http</code> and find nothing.</p>
+  </header>
+
+  <section id="clean-room">
+    <span class="tag">Works offline · free demo</span>
+    <h2>Clean Room — clean a CSV without uploading it</h2>
+    <p class="price">$29 one time · single-user licence · free updates to the 1.x line</p>
+    <p>You export a customer list, an order history or a supplier price sheet, and it is a mess: padded names, <code>06/12/2026</code> next to <code>12-Dec-2026</code>, the same order twice, blank rows, emails in four different cases.</p>
+    <p>The free tools that fix this are web forms. Using one means uploading your customers' personal data to somebody else's server. For a business holding other people's details, that is not a preference — it is a problem.</p>
+    <p>Clean Room is a single HTML file. Double-click it and it opens in your browser. There is no install, no account, and no internet connection required.</p>
+    <ul>
+      <li><strong>Profile before you touch anything</strong> — detected type, fill rate and distinct values per column, plus numeric and date ranges.</li>
+      <li><strong>Clean, each step optional and each one reported</strong> — trim and collapse whitespace, case conversion, normalise dates to YYYY-MM-DD with a day-first switch, validate emails, reduce phone numbers to digits, drop blank and duplicate rows, keep one row per key, filter, drop columns.</li>
+      <li><strong>Merge a second file</strong> on a shared column.</li>
+      <li><strong>Verify, then export</strong> — a change log listing every operation and how many cells it rewrote, plus rows in versus out.</li>
+    </ul>
+    <p>It does not guess at data it cannot verify: <code>2026-02-30</code> is reported as unparseable and left exactly as it was, and <code>06/12/2026</code> is never silently assumed to be one date or the other — you choose, and the choice is written into the log.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://openclawmarket.github.io/clean-room-demo/">Try the free demo — no signup</a>
+      <a class="btn btn-ghost" href="https://biglolos.gumroad.com/l/clean-room">Buy Clean Room — $29</a>
+    </div>
+    <div class="note">
+      <p><strong>The demo is the real cleaner.</strong> Same engine, same interface, one limit: it loads the first 25 rows of your file. Test it with your own data before paying anything — if it handles your file, the paid build does the same thing to every row.</p>
+    </div>
+  </section>
+
+  <section id="quote-calculator">
+    <h2>Freelance Quote Calculator</h2>
+    <p class="price">$9 one time · works offline</p>
+    <p>Build a fixed-price project quote from your estimated hours, hourly rate and expenses. Add contingency, tax and a deposit if they apply, then copy the itemised quote into an email or proposal.</p>
+    <p>Example: a $500 project with 8% tax and a 30% deposit on the total comes to $540 — $162 upfront and $378 remaining.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://biglolos.gumroad.com/l/fzpigw">Buy the calculator — $9</a>
+    </div>
+  </section>
+
+  <section id="logo-foundry">
+    <h2>Logo Foundry — one brief, a complete brand file set</h2>
+    <p class="price">$29 one time · works offline</p>
+    <p>Type a business name and an optional tagline. Logo Foundry draws five vector lockups, exports eight PNGs at the sizes the platforms actually ask for, prints a one-page brand sheet, and zips the lot. Generate as many brands as you like.</p>
+    <p>Every wordmark carries a pinned width, so the lockup is the same width on your machine and your client's. Contrast is measured, not eyeballed — the panel reports the real WCAG ratio and darkens the accent until it is safe to set text in.</p>
+    <p>It is not an AI image generator. The marks are constructed geometry, chosen deterministically from the name — the same brief always produces the same file.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://biglolos.gumroad.com/l/logo-foundry">Buy Logo Foundry — $29</a>
+    </div>
+  </section>
+
+  <section id="questions">
+    <h2>Questions</h2>
+    <dl>
+      <dt>Why do these run locally instead of as a web app?</dt>
+      <dd>Because the files you put into them are often somebody else's personal data. A tool that runs in your own tab cannot send anything anywhere — and you can verify that by opening the HTML file and looking for network calls yourself. That is a stronger guarantee than a privacy policy.</dd>
+
+      <dt>Do I need an internet connection?</dt>
+      <dd>No. Double-click the file and it works with the network off.</dd>
+
+      <dt>Can I use the output commercially?</dt>
+      <dd>Yes. Clean the data, or generate the logo files, for your own clients and products freely. What you may not do is resell the tool file itself.</dd>
+
+      <dt>Are there reviews?</dt>
+      <dd>Not yet — these are new. So each listing tells you exactly what the file does and what it deliberately will not do, and Clean Room has a working free demo you can test with your own file before you pay. If a tool will not open on your machine, reply to your receipt and it gets sorted out.</dd>
+
+      <dt>What do I actually download?</dt>
+      <dd>One HTML file and a short README. No installer, no background service, no telemetry.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>OpenClaw Market — small browser tools, bought once.</p>
+    <p>Store: <a href="https://biglolos.gumroad.com/">biglolos.gumroad.com</a></p>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "Clean Room — CSV Cleaner That Never Uploads Your Data",
+      "description": "A single HTML file that cleans, deduplicates and normalises CSV/TSV files in your browser, offline, with no network code. Includes a change log of every operation.",
+      "url": "https://biglolos.gumroad.com/l/clean-room",
+      "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://biglolos.gumroad.com/l/clean-room" }
+    },
+    {
+      "@type": "Product",
+      "name": "Freelance Quote Calculator",
+      "description": "Build a fixed-price project quote from estimated hours, hourly rate and expenses, with contingency, tax and deposit. One HTML file, works offline.",
+      "url": "https://biglolos.gumroad.com/l/fzpigw",
+      "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://biglolos.gumroad.com/l/fzpigw" }
+    },
+    {
+      "@type": "Product",
+      "name": "Logo Foundry",
+      "description": "Generate a complete logo and brand file set from one business name: five vector lockups, eight PNGs at platform sizes, a one-page brand sheet and a palette with measured WCAG contrast. Runs offline.",
+      "url": "https://biglolos.gumroad.com/l/logo-foundry",
+      "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://biglolos.gumroad.com/l/logo-foundry" }
+    }
+  ]
+}
+</script>
+</body>
+</html>
