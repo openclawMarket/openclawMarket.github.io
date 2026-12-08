@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Freelance Quote Calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:780px;padding:32px 20px;background:#edf4f2;color:#102d29;font:16px system-ui}h1{line-height:1.1}section{background:white;border:1px solid #bdd1cb;border-radius:16px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}label{display:grid;gap:6px}input,select,textarea{width:100%;font:inherit;color:inherit;padding:9px;border:1px solid #66827c;border-radius:6px}textarea{min-height:145px}small{color:#365950}strong{font-size:1.8rem}summary{cursor:pointer}button{font:inherit;padding:7px 12px;border:1px solid #66827c;border-radius:6px;background:#edf4f2;color:#102d29;cursor:pointer}
+</style>
+<h1>Freelance Quote Calculator</h1><p>Price fixed-scope projects and turn your estimate into a client-ready quote.</p>
+<section class="grid" aria-label="Quote inputs">
+<label>Project name<input id="project" maxlength="100" placeholder="Brand refresh"></label>
+<label>Currency<select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option></select></label>
+<label>Estimated hours<input id="hours" type="number" min="0" max="1000000" step="any" value="12"></label>
+<label>Hourly rate<input id="rate" type="number" min="0" max="1000000" step="any" value="75"></label>
+<label>Direct expenses<input id="expenses" type="number" min="0" max="1000000" step="any" value="50"></label>
+<label>Contingency (%)<input id="buffer" type="number" min="0" max="100" step="any" value="10"></label>
+<label>Tax (%)<input id="tax" type="number" min="0" max="100" step="any" value="0"></label>
+<label>Deposit (%)<input id="deposit" type="number" min="0" max="100" step="any" value="30"></label>
+</section>
+<section><small>QUOTE TOTAL</small><br><strong id="total" aria-live="polite"></strong><p id="breakdown"></p><label>Client quote · select and copy<textarea id="quote" readonly></textarea></label></section>
+<details><summary>How it works</summary><p>Labor is hours × rate. Contingency is applied to labor plus expenses. Tax is applied to the resulting subtotal, and the deposit is calculated on the total including tax. Line amounts round to two decimal places; the balance is the total minus the rounded deposit. Set tax to zero if it does not apply; confirm your own tax treatment before sending a quote.</p><p>Open this file in a browser, including offline. Sample figures are prefilled. Your hourly rate, tax % and deposit % are remembered on this device so the next quote is filled in already — record numbers for a specific job are not kept. No data is sent anywhere; the saved figures stay in this file's browser storage and nowhere else.</p><p id="storage-note" hidden>This browser is not allowing local storage for a file opened this way, so the three figures above will not be remembered. Nothing else changes — the calculator works exactly the same.</p><p><button type="button" id="forget">Forget saved figures</button></p><p>License: Use and modify for your own work and share the quote output with clients. Do not resell or redistribute the calculator itself.</p></details>
+<script>
+'use strict';
+const moneyRound = n => Math.round((n + Number.EPSILON * n) * 100) / 100;
+function calculate({hours,rate,expenses,buffer,tax,deposit}) {
+  const labor = moneyRound(hours * rate);
+  const costs = moneyRound(expenses);
+  const contingency = moneyRound((labor + costs) * buffer / 100);
+  const subtotal = moneyRound(labor + costs + contingency);
+  const taxAmount = moneyRound(subtotal * tax / 100);
+  const total = moneyRound(subtotal + taxAmount);
+  const upfront = moneyRound(total * deposit / 100);
+  return {labor,costs,contingency,subtotal,taxAmount,total,upfront,balance:moneyRound(total-upfront)};
+}
+const get = id => document.getElementById(id);
+const ids = ['hours','rate','expenses','buffer','tax','deposit'];
+const SAVED_KEY = 'fqc-defaults-v2';
+const savedIds = ['rate','tax','deposit'];
+const DEFAULTS = {rate:75,tax:0,deposit:30};
+
+function storageAvailable(){
+  try { localStorage.setItem('__fqc_probe','1'); localStorage.removeItem('__fqc_probe'); return true; }
+  catch (e) { return false; }
+}
+const canStore = storageAvailable();
+
+function loadSaved(){
+  if (!canStore) { get('storage-note').hidden = false; return; }
+  try {
+    const raw = localStorage.getItem(SAVED_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    savedIds.forEach(id => { if (Number.isFinite(data[id])) get(id).value = data[id]; });
+  } catch (e) { /* corrupt or blocked: keep the prefilled samples */ }
+}
+
+function saveDefaults(){
+  if (!canStore) return;
+  try {
+    const data = {};
+    savedIds.forEach(id => { data[id] = get(id).valueAsNumber; });
+    localStorage.setItem(SAVED_KEY, JSON.stringify(data));
+  } catch (e) { /* out of quota or blocked: the calculator still works */ }
+}
+
+function render() {
+  const inputs = ids.map(get);
+  if (inputs.some(el => !el.validity.valid || !Number.isFinite(el.valueAsNumber))) {
+    get('total').textContent = '—';
+    get('breakdown').textContent = 'Fill in each number within its allowed range. Enter 0 when a charge does not apply.';
+    get('quote').value = '';
+    return;
+  }
+  const data = calculate(Object.fromEntries(inputs.map(el => [el.id,el.valueAsNumber])));
+  const f = new Intl.NumberFormat(undefined,{style:'currency',currency:get('currency').value,currencyDisplay:'code'});
+  const fmt = value => f.format(value);
+  get('total').textContent = fmt(data.total);
+  get('breakdown').textContent = `Labor ${fmt(data.labor)} · Expenses ${fmt(data.costs)} · Contingency ${fmt(data.contingency)} · Tax ${fmt(data.taxAmount)}`;
+  get('quote').value = [`Quote: ${get('project').value.trim() || 'Freelance project'}`,`Subtotal: ${fmt(data.subtotal)}`,`Tax: ${fmt(data.taxAmount)}`,`Total: ${fmt(data.total)}`,`Deposit: ${fmt(data.upfront)}`,`Remaining balance: ${fmt(data.balance)}`].join('\n');
+}
+
+get('forget').addEventListener('click', () => {
+  try { localStorage.removeItem(SAVED_KEY); } catch (e) {}
+  savedIds.forEach(id => { get(id).value = DEFAULTS[id]; });
+  render();
+});
+document.addEventListener('input', () => { saveDefaults(); render(); });
+loadSaved();
+render();
+</script></html>
